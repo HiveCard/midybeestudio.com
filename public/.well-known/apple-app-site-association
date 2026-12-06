@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["C4VADBXLSM.com.midybee.hivelink"],
+        "components": [{ "/": "/j/*" }]
+      }
+    ]
+  }
+}

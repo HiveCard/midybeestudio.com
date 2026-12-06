@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.midybee.hivelink",
+      "sha256_cert_fingerprints": [
+        "6D:83:44:66:64:10:75:D1:61:5B:3A:55:E9:F7:BD:64:2A:71:84:2B:88:92:A9:E3:81:DD:E6:30:D8:BB:44:72",
+        "4A:4D:61:3D:D3:5F:F5:D0:F7:21:5E:95:22:80:82:24:3E:D2:DA:27:64:BF:56:C7:46:0C:D9:AD:B4:A6:C9:F2"
+      ]
+    }
+  }
+]
