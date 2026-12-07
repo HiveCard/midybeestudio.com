@@ -246,6 +246,30 @@ body {
 }
 
 .store-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+.map-phone-art img { width: clamp(7rem, 30%, 11.5rem); }
+
+.screenshot-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(11rem, 1fr);
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: .5rem;
+  list-style: none;
+}
+
+.screenshot-strip li { scroll-snap-align: start; }
+
+.screenshot-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--site-line);
+  border-radius: .75rem;
+}
+
 .product-card .store-links { margin-top: auto; }
 
 .product-site-link {

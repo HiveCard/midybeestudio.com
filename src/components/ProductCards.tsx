@@ -12,19 +12,22 @@ export function ProductArt({ product }: { product: 'hivecard' | 'hivelink' }) {
       />
     </div>
   ) : (
-    <div className="product-art map-art" aria-hidden="true">
-      <div className="map-route" />
-      <span className="map-marker map-marker-first" />
-      <span className="map-marker map-marker-second" />
-      <span className="map-marker map-marker-third" />
+    <div className="product-art card-art map-phone-art">
+      <img
+        src="/hivelink/map-phone.jpg"
+        alt="HiveLink’s live map showing five riders with their distance and speed"
+        width={470}
+        height={1046}
+      />
     </div>
   )
 }
 
-export function HiveCardStoreLinks() {
+export function StoreLinks({ product }: { product: 'hivecard' | 'hivelink' }) {
+  const app = product === 'hivecard' ? hivecard : hivelink
   return (
-    <div className="store-links" role="group" aria-label="Download HiveCard">
-      {hivecard.stores.map((store) => (
+    <div className="store-links" role="group" aria-label={`Download ${app.name}`}>
+      {app.stores.map((store) => (
         <a key={store.name} className="site-button" href={store.url}>{store.name}</a>
       ))}
     </div>
@@ -41,17 +44,18 @@ export default function ProductCards() {
           <h3>{hivecard.name}</h3>
           <p className="product-audience">{hivecard.audience}</p>
           <p>{hivecard.summary}</p>
-          <HiveCardStoreLinks />
+          <StoreLinks product="hivecard" />
         </div>
       </article>
       <article className="product-card">
         <ProductArt product="hivelink" />
         <div className="product-card-body">
-          <p className="product-status product-status-testing">{hivelink.status}</p>
+          <p className="product-status">{hivelink.status}</p>
           <h3>{hivelink.name}</h3>
           <p className="product-audience">{hivelink.audience}</p>
           <p>{hivelink.summary}</p>
-          <Link className="site-button" to="/hivelink">Explore HiveLink</Link>
+          <StoreLinks product="hivelink" />
+          <Link className="product-site-link" to="/hivelink">Explore HiveLink</Link>
         </div>
       </article>
     </div>

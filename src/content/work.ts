@@ -35,27 +35,49 @@ export const hivecard = {
 
 export const hivelink = {
   name: 'HiveLink',
-  tagline: 'Live maps for motorcycle groups',
+  tagline: 'Live group maps for motorcycle rides',
   audience: 'For motorcycle groups worldwide',
-  status: 'Internal testing',
-  summary: 'Join a ride with a shared code, see where everyone is on a live map, and use push-to-talk or quick signals to coordinate with the group.',
-  playStoreUrl: null as string | null, // Set when public installation is available.
+  status: 'Available on the App Store and Google Play',
+  summary: 'Start a ride, share a six-character code or QR, and everyone sees the whole group on one live map. Signal a stop or a hazard with one tap, talk over push-to-talk, and nothing about the ride is kept on our servers once it ends.',
+  stores: [
+    { name: 'App Store', url: 'https://apps.apple.com/app/id6840786338' },
+    { name: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.midybee.hivelink' },
+  ],
+  screenshots: [
+    { src: '/hivelink/screen-pack.jpg', alt: 'The live map showing every rider with their distance and speed' },
+    { src: '/hivelink/screen-invite.jpg', alt: 'The invite card with a QR code and a six-character ride code' },
+    { src: '/hivelink/screen-need-help.jpg', alt: 'A full-screen NEED HELP alert from another rider' },
+    { src: '/hivelink/screen-signals.jpg', alt: 'Quick signals: Wait, Chat, Stop, Regroup, Hazard, Help, OK and Fuel' },
+    { src: '/hivelink/screen-chat.jpg', alt: 'Group chat with one-tap STOP, SLOW, LEFT and RIGHT chips' },
+  ],
   features: [
     {
-      title: 'Join with a ride code',
-      body: 'Share a six-character code with your group. Each ride session supports up to 20 riders.',
+      title: 'Join with a code or QR',
+      body: 'No account and no sign-up. Share a six-character code or let riders scan the QR, and they’re on the map in seconds.',
     },
     {
-      title: 'See riders on a live map',
-      body: 'Check each rider’s location, direction, and distance from you. With a destination set, you can also see the group’s order by progress.',
+      title: 'See the whole group',
+      body: 'Every rider’s position, distance and speed on one map, with a clear sign when someone’s signal goes quiet.',
     },
     {
-      title: 'Keep in touch on the road',
-      body: 'Use push-to-talk, group chat, or quick signals for stops, hazards, fuel, and low battery.',
+      title: 'Signals that cut through',
+      body: 'Stop, Hazard, Fuel, Regroup and more in one tap. Need Help alerts every rider at once, full screen with a haptic pulse.',
     },
     {
-      title: 'Review your ride',
-      body: 'See your lean angle during a ride and review your peak lean in the ride summary saved on your phone.',
+      title: 'Talk and chat',
+      body: 'Push-to-talk voice through your helmet headset, and group chat with one-tap chips. Mute any rider just for yourself.',
+    },
+    {
+      title: 'Plan the route together',
+      body: 'Set a shared destination or plan a multi-stop trip, and everyone follows the same stops in order.',
+    },
+    {
+      title: 'Your ride log stays yours',
+      body: 'Distance, time and who made it, saved on your phone only. When a ride ends, our servers delete it.',
     },
   ] satisfies Feature[],
+  plans: {
+    free: 'Free: up to 10 riders per ride, trip plans with up to 3 stops, your last 5 rides saved. No ads.',
+    pro: 'HiveLink Pro: push-to-talk voice, up to 50 riders, trip plans with up to 15 stops, full ride history, a clean share card and a custom rider colour. US$2.99 a month, US$19.99 a year, or US$49.99 once.',
+  },
 }

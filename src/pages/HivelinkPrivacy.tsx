@@ -38,8 +38,8 @@ export default function HivelinkPrivacy() {
                 HiveLink shares your location only with your group, only while the ride is on,
                 and keeps no record.
               </strong>{' '}
-              Nothing is stored after the session ends — not on our servers, and not on your
-              phone.
+              When a ride ends, our servers delete it. What stays is on your phone only: your
+              ride log, recent searches and trip plans, which you can clear at any time.
             </p>
           </div>
         </div>
@@ -48,9 +48,9 @@ export default function HivelinkPrivacy() {
       {/* What we collect */}
       <section className="border-t border-amber-500/10 px-6 py-20 md:px-12">
         <SectionHead tag="What we collect" title="And why we need it.">
-          HiveLink is a live group minimap for motorcycle and convoy rides. The app can't work
-          without sharing your position with your group in real time — so we do that, and
-          nothing else.
+          HiveLink is a live group map for motorcycle rides. It can’t work without sharing your
+          position with your group in real time — so it does that, and keeps as little else as
+          it can.
         </SectionHead>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -102,8 +102,9 @@ export default function HivelinkPrivacy() {
       {/* Retention */}
       <section className="border-t border-amber-500/10 px-6 py-20 md:px-12">
         <SectionHead tag="How long we keep it" title="Short, by design.">
-          HiveLink runs no append-only logs server-side. Positions overwrite in place and rooms
-          are deleted within a minute of the ride ending.
+          HiveLink keeps no location history on its servers. Positions are overwritten in place,
+          and a ride is deleted when it ends — or after 24 hours with no sign of life if nobody
+          ends it.
         </SectionHead>
 
         <div className="mt-12 max-w-3xl divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-surface/40">
@@ -137,8 +138,8 @@ export default function HivelinkPrivacy() {
       {/* Third parties */}
       <section className="border-t border-amber-500/10 px-6 py-20 md:px-12">
         <SectionHead tag="Third-party services" title="Only when the feature needs them.">
-          HiveLink talks to three external services, and only when needed for the feature you’re
-          using.
+          HiveLink uses these services, each only for the feature that needs it. None of them
+          receives your ride code, anonymous ID or name.
         </SectionHead>
 
         <div className="mt-12 max-w-3xl space-y-6">
@@ -166,8 +167,8 @@ export default function HivelinkPrivacy() {
         </div>
 
         <p className="mt-8 max-w-2xl text-slate-400">
-          Neither Google Maps nor Overpass is an analytics beacon — they’re data pulls, not
-          pushes. But both see region-level location by the nature of what they do.
+          The map, search and routing services see the area or points you’re asking about — that’s
+          what they need to answer. None of them is used for analytics or advertising.
         </p>
       </section>
 
@@ -180,7 +181,7 @@ export default function HivelinkPrivacy() {
         <ul className="mt-12 max-w-3xl space-y-4 text-slate-300">
           <li className="flex gap-3">
             <span aria-hidden="true" className="mt-2 inline-block h-1 w-1 flex-none rounded-full bg-amber-500" />
-            <span>All data moves over TLS (HTTPS). Firebase SDK enforces this.</span>
+            <span>All data is encrypted in transit: HTTPS for ride data, and encrypted voice streams for push-to-talk.</span>
           </li>
           <li className="flex gap-3">
             <span aria-hidden="true" className="mt-2 inline-block h-1 w-1 flex-none rounded-full bg-amber-500" />
@@ -192,21 +193,21 @@ export default function HivelinkPrivacy() {
           <li className="flex gap-3">
             <span aria-hidden="true" className="mt-2 inline-block h-1 w-1 flex-none rounded-full bg-amber-500" />
             <span>
-              Rooms are deleted by two independent purge paths: a trigger that fires when the
-              session ends, and a scheduled sweep that cleans orphans every 10 minutes.
+              Rides are deleted two ways: at once when the rider who started it ends it, and by a
+              scheduled sweep that deletes any ride with no sign of life for 24 hours.
             </span>
           </li>
           <li className="flex gap-3">
             <span aria-hidden="true" className="mt-2 inline-block h-1 w-1 flex-none rounded-full bg-amber-500" />
             <span>
-              Writes are schema-validated server-side: GPS coordinates must be in range,
-              timestamps within ±60 s of server time, one write per second per user.
+              Server rules let each rider write only their own position and messages; only the
+              rider who started a ride can change or end it.
             </span>
           </li>
           <li className="flex gap-3">
             <span aria-hidden="true" className="mt-2 inline-block h-1 w-1 flex-none rounded-full bg-amber-500" />
             <span>
-              No analytics or crash SDK ever receives coordinates, session codes, or display
+              No analytics or crash reporting ever receives coordinates, ride codes or display
               names.
             </span>
           </li>

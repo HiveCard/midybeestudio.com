@@ -34,7 +34,7 @@ export default function Studio() {
             <h3>HiveLink</h3>
             <p>
               When a motorcycle group gets split up, riders can use HiveLink to see each other
-              on a shared map. We’re building it for riding groups worldwide and testing it internally.
+              on a shared map. It’s live on the App Store and Google Play for riding groups worldwide.
             </p>
             <Link className="product-site-link" to="/hivelink">Explore HiveLink</Link>
           </div>
