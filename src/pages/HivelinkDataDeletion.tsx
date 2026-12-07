@@ -31,10 +31,10 @@ export default function HivelinkDataDeletion() {
 
           <div className="mt-10 rounded-2xl border border-amber-500/30 bg-surface/40 p-7">
             <p className="text-lg leading-relaxed text-cream">
-              Most HiveLink data never leaves your phone, and the rest is deleted
-              automatically within 60 seconds of a ride ending. For anything that
-              might linger, the controls below let you clear it yourself or ask
-              us to do it for you.
+              Most HiveLink data never leaves your phone, and what reaches our
+              servers is deleted when the ride ends — or automatically after 24
+              hours with no sign of life. For anything that might linger, the
+              controls below let you clear it yourself or ask us to do it for you.
             </p>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function HivelinkDataDeletion() {
       {/* In-app deletion */}
       <section className="border-t border-amber-500/10 px-6 py-20 md:px-12">
         <SectionHead tag="In the app" title="What you can delete yourself.">
-          Every control is in Settings. No account needed, no email needed, no
+          Every control is in the app. No account needed, no email needed, no
           waiting on us.
         </SectionHead>
 
@@ -70,9 +70,9 @@ export default function HivelinkDataDeletion() {
       {/* Automatic deletion */}
       <section className="border-t border-amber-500/10 px-6 py-20 md:px-12">
         <SectionHead tag="Automatic" title="What we delete without you asking.">
-          Our engineering choices do most of the work. There&rsquo;s no append-only
-          log anywhere server-side — positions overwrite in place and rooms
-          vanish when the ride ends.
+          Our engineering choices do most of the work. There&rsquo;s no location
+          history on our servers — positions overwrite in place and the ride is
+          deleted when it ends.
         </SectionHead>
 
         <div className="mt-12 max-w-3xl divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-surface/40">
@@ -88,10 +88,11 @@ export default function HivelinkDataDeletion() {
       {/* Request deletion by email */}
       <section className="border-t border-amber-500/10 px-6 py-20 md:px-12">
         <SectionHead tag="By request" title="Email us for the rest.">
-          The in-app controls cover almost everything. The one case email helps
-          with: if you uninstalled the app before tapping &ldquo;Reset
-          identity&rdquo;, your anonymous Firebase user ID may still exist
-          server-side. Tell us and we&rsquo;ll delete it.
+          The in-app controls cover almost everything. Email helps in two
+          cases: if you uninstalled the app before tapping &ldquo;Reset
+          identity&rdquo;, your anonymous ID may still exist server-side; and
+          if you sent a bug report you&rsquo;d like gone before its 90 days are
+          up. Tell us and we&rsquo;ll delete it.
         </SectionHead>
 
         <div className="mt-12 max-w-3xl space-y-6">
@@ -139,16 +140,16 @@ Hi midybee,
 I'd like my HiveLink data deleted.
 
 Approximate first use: (month/year)
-Device: (Android phone model, e.g. Pixel 7)
+Phone: (model, e.g. Pixel 7 or iPhone 15)
 Still have the app installed? (yes / no)
 
 Thanks,
 (your name — optional)`}
           </pre>
           <p className="mt-6 text-sm text-slate-500">
-            You don&rsquo;t need to send us an anonymous user ID — HiveLink
-            never showed it to you, and we can find residual state by device
-            fingerprint + approximate first-use date.
+            You don&rsquo;t need your anonymous ID — the app never shows it.
+            Your phone model and roughly when you used HiveLink help us find
+            what to delete.
           </p>
         </Reveal>
       </section>
@@ -160,29 +161,30 @@ Thanks,
           title="What gets deleted, what stays."
         >
           Required by the Google Play Data Safety policy. The short version:
-          everything that was ever sent to Firebase for a ride is gone within
-          minutes; everything local to your phone goes when you uninstall or
-          use the in-app controls above.
+          what was sent to our servers for a ride is deleted when the ride ends,
+          or within 24 hours of the last sign of life; everything on your phone
+          goes when you uninstall or use the in-app controls above.
         </SectionHead>
 
         <div className="mt-12 max-w-3xl divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-surface/40">
           <div className="grid gap-2 p-6 md:grid-cols-[1fr_2fr] md:gap-8">
             <dt className="font-display text-lg font-medium text-cream">Precise location</dt>
             <dd className="text-slate-300">
-              Overwritten continuously while you ride. Deleted within 60 seconds
-              of the session ending. No historical track is retained anywhere.
+              Overwritten with each update while you ride. Removed when you leave,
+              and deleted with the ride. No track of where you&rsquo;ve been is
+              kept on our servers.
             </dd>
           </div>
           <div className="grid gap-2 p-6 md:grid-cols-[1fr_2fr] md:gap-8">
             <dt className="font-display text-lg font-medium text-cream">Display name &amp; color</dt>
             <dd className="text-slate-300">
-              Server-side copy deleted with the session room. Device-side copy
-              removed with &ldquo;Reset identity&rdquo; or uninstall.
+              Server-side copy deleted with the ride. Device-side copy removed
+              with &ldquo;Reset identity&rdquo; or uninstall.
             </dd>
           </div>
           <div className="grid gap-2 p-6 md:grid-cols-[1fr_2fr] md:gap-8">
             <dt className="font-display text-lg font-medium text-cream">
-              Anonymous Firebase user ID
+              Anonymous ID
             </dt>
             <dd className="text-slate-300">
               Removed from the device with &ldquo;Reset identity&rdquo; or
@@ -203,17 +205,28 @@ Thanks,
               Chat text &amp; signal taps
             </dt>
             <dd className="text-slate-300">
-              Deleted with the session room. Local message buffer is cleared
-              when you leave the session.
+              Deleted with the ride.
             </dd>
           </div>
           <div className="grid gap-2 p-6 md:grid-cols-[1fr_2fr] md:gap-8">
             <dt className="font-display text-lg font-medium text-cream">
-              Ride summaries (local)
+              Ride log, searches and trip plans (local)
             </dt>
             <dd className="text-slate-300">
-              Deleted via Settings → Ride history → Clear, or by uninstall.
-              Never uploaded, so there is no server-side copy to delete.
+              Ride log: Log tab → Clear ride history. Everything: Settings →
+              Reset identity, or uninstall. Never uploaded, so there is no
+              server-side copy to delete.
+            </dd>
+          </div>
+          <div className="grid gap-2 p-6 md:grid-cols-[1fr_2fr] md:gap-8">
+            <dt className="font-display text-lg font-medium text-cream">
+              Bug reports and crash reports
+            </dt>
+            <dd className="text-slate-300">
+              Bug reports you send are deleted after 90 days, or sooner on
+              request. Android crash reports are kept by Firebase Crashlytics
+              for up to 90 days and never include your location, ride code or
+              name.
             </dd>
           </div>
         </div>
