@@ -2,10 +2,185 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=/" />
-    <title>Redirecting…</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#100f0d" />
+    <title>Join a HiveLink ride</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --ink: #100f0d;
+        --surface: #201d18;
+        --line: #3a342b;
+        --amber: #e5b573;
+        --amber-hi: #efc68e;
+        --cream: #f7efe4;
+        --muted: #b5a99a;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--ink); color: var(--cream); }
+      body {
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      [hidden] { display: none !important; }
+      main {
+        width: 100%;
+        max-width: 420px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 32px 24px 24px;
+        text-align: center;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        font-size: 13px;
+        color: var(--amber);
+        text-transform: uppercase;
+      }
+      h1 { font-size: 24px; line-height: 1.25; margin: 14px 0 6px; font-weight: 700; }
+      .lead { color: var(--muted); margin: 0 0 22px; }
+      .code-box {
+        background: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 12px 12px;
+        margin-bottom: 22px;
+      }
+      .code-label {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .code {
+        display: block;
+        font: 700 40px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        letter-spacing: 0.18em;
+        padding-left: 0.18em;
+        color: var(--amber-hi);
+        margin: 4px 0 8px;
+        user-select: all;
+      }
+      .copy {
+        font: inherit;
+        font-size: 14px;
+        color: var(--amber);
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 16px;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .copy:focus-visible, .store:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      ol {
+        text-align: left;
+        margin: 0 0 22px;
+        padding-left: 22px;
+      }
+      ol li { margin: 4px 0; }
+      ol b { color: var(--amber-hi); font-weight: 600; }
+      .stores { display: grid; gap: 10px; }
+      .store {
+        display: block;
+        text-decoration: none;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--amber);
+        border-radius: 12px;
+        padding: 14px 16px;
+        min-height: 48px;
+      }
+      .store:hover { background: var(--amber-hi); }
+      .note { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+      footer { margin-top: 22px; font-size: 12px; color: var(--muted); }
+      footer a { color: var(--muted); }
+    </style>
   </head>
   <body>
-    <p>Redirecting to <a href="/">midybeestudio.com</a>…</p>
+    <main data-join hidden>
+      <div class="brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 3.5 7v10L12 22l8.5-5V7L12 2Zm0 2.3 6.5 3.8v7.8L12 19.7l-6.5-3.8V8.1L12 4.3Z"/></svg>
+        HiveLink
+      </div>
+      <h1>You're invited to a group ride</h1>
+      <p class="lead">See everyone in your group live on one map.</p>
+
+      <div class="code-box">
+        <div class="code-label" id="code-label">Ride code</div>
+        <span class="code" data-code aria-labelledby="code-label"></span>
+        <button type="button" class="copy" data-copy>Copy code</button>
+      </div>
+
+      <ol>
+        <li>Install <b>HiveLink</b>.</li>
+        <li>Open it and tap <b>Join with code</b>.</li>
+        <li>Enter the ride code above.</li>
+      </ol>
+
+      <div class="stores">
+        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.midybee.hivelink">Get it on Google Play</a>
+        <a class="store" data-store="ios" href="https://apps.apple.com/app/id6840786338">Download on the App Store</a>
+      </div>
+
+      <p class="note">Already have HiveLink? Open it and enter the code.</p>
+
+      <footer>
+        HiveLink by midybee studio · <a href="/hivelink/privacy/">Privacy</a>
+      </footer>
+    </main>
+
+    <noscript><p style="text-align:center"><a href="/" style="color:#e5b573">Go to midybeestudio.com</a></p></noscript>
+
+    <script>
+      (function () {
+        // Same rule as the app's SessionCode: 6 characters from this alphabet.
+        var ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+        var match = /^\/j\/([^/]+)\/?$/i.exec(location.pathname);
+        var code = match ? match[1].toUpperCase() : '';
+        var valid = code.length === 6 && code.split('').every(function (c) {
+          return ALPHABET.indexOf(c) >= 0;
+        });
+
+        if (!valid) {
+          var meta = document.createElement('meta');
+          meta.httpEquiv = 'refresh';
+          meta.content = '0; url=/';
+          document.head.appendChild(meta);
+          return;
+        }
+
+        document.querySelector('[data-code]').textContent = code;
+
+        var ua = navigator.userAgent || '';
+        var isAndroid = /Android/i.test(ua);
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (isAndroid) document.querySelector('[data-store="ios"]').hidden = true;
+        if (isIOS) document.querySelector('[data-store="android"]').hidden = true;
+
+        var copy = document.querySelector('[data-copy]');
+        copy.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              copy.textContent = 'Copied';
+            }, function () {});
+          }
+        });
+
+        document.title = 'Join HiveLink ride ' + code;
+        document.querySelector('[data-join]').hidden = false;
+      })();
+    </script>
   </body>
 </html>
